@@ -6,23 +6,24 @@
 <title>품질관리팀 | 엔비오가드</title>
 <style>
   :root {
-    --green-900: #14532d;
-    --green-700: #15803d;
-    --green-600: #16a34a;
-    --green-100: #dcfce7;
-    --green-50:  #f0fdf4;
-    --text: #1f2937;
-    --muted: #4b5563;
+    --navy-900: #0b1f4b;   /* 남색(진) */
+    --navy-700: #1d3a7a;   /* 남색 */
+    --navy-600: #b8954a;   /* 금색(글자·선용 진한 금색) */
+    --navy-100: #e3e9f4;
+    --navy-50:  #f5f7fb;
+    --gold: #e8cd8a;        /* 금색 */
+    --text: #1e293b;
+    --muted: #64748b;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
     color: var(--text);
-    background: var(--green-50);
+    background: var(--navy-50);
     line-height: 1.7;
   }
   header {
-    background: linear-gradient(135deg, var(--green-900), var(--green-600));
+    background: linear-gradient(135deg, #081536, #1d3a7a);
     color: #fff;
     padding: 64px 24px 72px;
     text-align: center;
@@ -31,8 +32,9 @@
     display: inline-block;
     font-size: 0.95rem;
     letter-spacing: 0.08em;
-    background: rgba(255, 255, 255, 0.15);
-    border: 1px solid rgba(255, 255, 255, 0.35);
+    color: var(--gold);
+    background: rgba(232, 205, 138, 0.12);
+    border: 1px solid var(--gold);
     border-radius: 999px;
     padding: 4px 16px;
     margin-bottom: 16px;
@@ -53,15 +55,15 @@
   .card {
     background: #fff;
     border-radius: 16px;
-    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    box-shadow: 0 8px 24px rgba(8, 21, 54, 0.10);
     padding: 36px 32px;
   }
   .card h2 {
     font-size: 1.4rem;
-    color: var(--green-900);
+    color: var(--navy-900);
     margin-bottom: 24px;
     padding-left: 12px;
-    border-left: 5px solid var(--green-600);
+    border-left: 5px solid var(--navy-600);
   }
   ol.tasks {
     list-style: none;
@@ -72,8 +74,8 @@
     display: flex;
     gap: 18px;
     align-items: flex-start;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
+    background: var(--navy-50);
+    border: 1px solid var(--navy-100);
     border-radius: 12px;
     padding: 20px;
   }
@@ -81,8 +83,8 @@
     flex: 0 0 44px;
     height: 44px;
     border-radius: 50%;
-    background: var(--green-700);
-    color: #fff;
+    background: var(--navy-900);
+    color: var(--gold);
     font-weight: 700;
     font-size: 1.1rem;
     display: flex;
@@ -91,7 +93,7 @@
   }
   ol.tasks h3 {
     font-size: 1.15rem;
-    color: var(--green-900);
+    color: var(--navy-900);
     margin-bottom: 4px;
   }
   ol.tasks p {
@@ -103,21 +105,21 @@
   .links a {
     display: block;
     text-decoration: none;
-    background: var(--green-50);
-    border: 1px solid var(--green-100);
+    background: var(--navy-50);
+    border: 1px solid var(--navy-100);
     border-radius: 12px;
     padding: 16px 20px;
     transition: border-color .15s, background .15s;
   }
-  .links a:hover { border-color: var(--green-600); background: #fff; }
-  .links strong { display: block; color: var(--green-900); font-size: 1.05rem; }
+  .links a:hover { border-color: var(--navy-600); background: #fff; }
+  .links strong { display: block; color: var(--navy-900); font-size: 1.05rem; }
   .links span { color: var(--muted); font-size: 0.95rem; }
   footer {
     text-align: center;
     color: var(--muted);
     font-size: 0.9rem;
     padding: 24px;
-    border-top: 1px solid var(--green-100);
+    border-top: 1px solid var(--navy-100);
   }
 </style>
 </head>

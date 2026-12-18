@@ -5,56 +5,56 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>시험자별 시험기록 | 품질관리팀</title>
 <style>
-  :root { --g9:#14532d; --g7:#15803d; --g6:#16a34a; --g1:#dcfce7; --g0:#f0fdf4;
+  :root { --g9:#0b1f4b; --g7:#1d3a7a; --g6:#b8954a; --g1:#e3e9f4; --g0:#f5f7fb; --gold:#e8cd8a; --ok:#15803d;
           --text:#1f2937; --muted:#4b5563; --red:#b91c1c; --red1:#fee2e2; }
   * { box-sizing:border-box; margin:0; padding:0; }
   body { font-family:"Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
          color:var(--text); line-height:1.6; min-height:100vh;
-         background:linear-gradient(180deg,#1556c8 0%,#2f7de0 35%,#6fb3f0 70%,#b9dcf7 100%) fixed; }
-  /* 구름 */
+         background:linear-gradient(180deg,#081536 0%,#0f2456 45%,#1d3a7a 100%) fixed; }
+  /* 별 (원래 구름) */
   body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
     background:
-      radial-gradient(ellipse 130px 45px at 12% 10%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 85px 34px at 7% 11.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 95px 36px at 17% 11.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 70px 38px at 13.5% 7.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 169px 58px at 58% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 110px 44px at 53% 9.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 123px 46px at 63% 9.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 91px 49px at 59.5% 5.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 130px 45px at 88% 17%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 85px 34px at 83% 18.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 95px 36px at 93% 18.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 70px 38px at 89.5% 14.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 117px 40px at 33% 30%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 76px 30px at 28% 31.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 85px 32px at 38% 31.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 63px 34px at 34.5% 27.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 104px 36px at 72% 38%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 68px 27px at 67% 39.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 76px 28px at 77% 39.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 56px 30px at 73.5% 35.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 91px 31px at 6% 44%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 59px 23px at 1% 45.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 66px 25px at 11% 45.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
-      radial-gradient(ellipse 49px 26px at 7.5% 41.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%); }
+      radial-gradient(ellipse 130px 45px at 12% 10%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 85px 34px at 7% 11.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 95px 36px at 17% 11.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 70px 38px at 13.5% 7.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 169px 58px at 58% 8%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 110px 44px at 53% 9.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 123px 46px at 63% 9.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 91px 49px at 59.5% 5.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 130px 45px at 88% 17%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 85px 34px at 83% 18.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 95px 36px at 93% 18.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 70px 38px at 89.5% 14.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 117px 40px at 33% 30%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 76px 30px at 28% 31.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 85px 32px at 38% 31.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 63px 34px at 34.5% 27.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 104px 36px at 72% 38%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 68px 27px at 67% 39.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 76px 28px at 77% 39.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 56px 30px at 73.5% 35.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 91px 31px at 6% 44%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 59px 23px at 1% 45.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 66px 25px at 11% 45.2%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%),
+      radial-gradient(ellipse 49px 26px at 7.5% 41.5%, rgba(232,205,138,.10), rgba(232,205,138,0) 72%); }
   /* 초록 언덕 */
   body::after { content:""; position:fixed; left:0; right:0; bottom:0; height:52vh; z-index:-1; pointer-events:none;
-    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2384cc3a'/%3E%3Cstop offset='.5' stop-color='%234d9a1f'/%3E%3Cstop offset='1' stop-color='%232f6b12'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236fb52c'/%3E%3Cstop offset='1' stop-color='%23356f14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 170 C220 60 430 40 620 110 C780 165 900 150 1000 130 L1000 400 L0 400Z' fill='url(%23a)'/%3E%3Cpath d='M0 300 C250 250 600 240 1000 280 L1000 400 L0 400Z' fill='url(%23b)' opacity='.85'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
-  header { color:#fff; padding:52px 24px 76px; text-align:center; text-shadow:0 2px 8px rgba(0,40,110,.45); }
-  header .tag { display:inline-block; font-size:.9rem; background:rgba(20,83,45,.55); text-shadow:none;
-                border:1px solid rgba(255,255,255,.6); border-radius:999px; padding:3px 14px; margin-bottom:12px; }
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23284a8f'/%3E%3Cstop offset='.5' stop-color='%231a3470'/%3E%3Cstop offset='1' stop-color='%23102454'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23223f80'/%3E%3Cstop offset='1' stop-color='%230b1f4b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 170 C220 60 430 40 620 110 C780 165 900 150 1000 130 L1000 400 L0 400Z' fill='url(%23a)'/%3E%3Cpath d='M0 300 C250 250 600 240 1000 280 L1000 400 L0 400Z' fill='url(%23b)' opacity='.85'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
+  header { color:#fff; padding:52px 24px 76px; text-align:center; text-shadow:0 2px 8px rgba(8,21,54,.45); }
+  header .tag { display:inline-block; font-size:.9rem; background:rgba(11,31,75,.55); text-shadow:none;
+                border:1px solid var(--gold); color:var(--gold); border-radius:999px; padding:3px 14px; margin-bottom:12px; }
   header h1 { font-size:clamp(1.7rem,4.5vw,2.4rem); font-weight:800; }
   header p { opacity:.9; margin-top:8px; }
   header { position:relative; }
   main, footer { position:relative; z-index:1; }
-  .pup { position:absolute; width:120px; animation:bob 3s ease-in-out infinite; filter:drop-shadow(0 4px 6px rgba(0,40,110,.25)); }
+  .pup { position:absolute; width:120px; animation:bob 3s ease-in-out infinite; filter:drop-shadow(0 4px 6px rgba(8,21,54,.25)); }
   .pup svg { width:100%; height:auto; display:block; }
   .pup.fixed { position:fixed; z-index:0; }
   .pup.sleep { width:170px; left:12px; bottom:18px; animation:breathe 4s ease-in-out infinite; }
   .yard { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
   .walker { position:absolute; left:0; top:0; width:var(--w); will-change:transform;
-             filter:drop-shadow(0 4px 6px rgba(0,40,110,.25)); }
+             filter:drop-shadow(0 4px 6px rgba(8,21,54,.25)); }
   .walker .body { transform-origin:50% 60%; }
   .walker, .pup.sleep { pointer-events:auto; cursor:pointer; }
   main { pointer-events:none; }  main > * { pointer-events:auto; }
@@ -76,7 +76,7 @@
   @media (max-width:760px) { .walker { width:calc(var(--w) * .65); } .pup.sleep { width:110px; } }
   @media (prefers-reduced-motion:reduce) { .pup { animation:none; } }
   main { max-width:1100px; margin:-48px auto 0; padding:0 20px 56px; display:grid; gap:24px; }
-  .card { background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,40,110,.18); padding:28px; }
+  .card { background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(8,21,54,.18); padding:28px; }
   .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
   .stat { background:var(--g0); border:1px solid var(--g1); border-radius:12px; padding:16px; }
   .stat .label { color:var(--muted); font-size:.9rem; }
@@ -98,21 +98,21 @@
   .filter { display:flex; gap:8px; flex-wrap:wrap; }
   .filter button { font:inherit; border:1px solid var(--g6); background:#fff; color:var(--g7);
                    border-radius:999px; padding:6px 18px; cursor:pointer; }
-  .filter button.on { background:var(--g7); color:#fff; }
+  .filter button.on { background:var(--g9); color:var(--gold); border-color:var(--g9); }
   .scroll { overflow-x:auto; }
   table { width:100%; border-collapse:collapse; font-size:.92rem; white-space:nowrap; }
-  th { background:var(--g7); color:#fff; font-weight:600; padding:10px; text-align:left; }
+  th { background:var(--g9); color:var(--gold); font-weight:600; padding:10px; text-align:left; }
   td { padding:9px 10px; border-bottom:1px solid var(--g1); }
   tbody tr:nth-child(even) { background:var(--g0); }
   tr.bad, tbody tr.bad:nth-child(even) { background:var(--red1); }
   td.num { text-align:right; font-variant-numeric:tabular-nums; }
   .unit { color:var(--muted); font-size:.8rem; }
   .chip { background:var(--g1); color:var(--g9); border-radius:6px; padding:1px 8px; font-weight:600; font-size:.85rem; }
-  .pass { color:var(--g7); font-weight:700; }
+  .pass { color:var(--ok); font-weight:700; }
   .fail { color:var(--red); font-weight:700; }
   .legend { list-style:none; display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:14px; color:var(--muted); font-size:.9rem; }
-  .notice { color:#fff; font-size:.85rem; background:rgba(20,83,45,.6); border-radius:10px; padding:10px 14px; }
-  footer { text-align:center; color:#fff; font-size:.85rem; padding:20px; background:rgba(20,83,45,.7); }
+  .notice { color:#fff; font-size:.85rem; background:rgba(11,31,75,.6); border-radius:10px; padding:10px 14px; }
+  footer { text-align:center; color:#fff; font-size:.85rem; padding:20px; background:rgba(11,31,75,.7); }
 </style>
 </head>
 <body>
