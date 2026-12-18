@@ -98,6 +98,20 @@
     color: var(--muted);
     font-size: 0.98rem;
   }
+  .links { margin-top: 24px; }
+  .links ul { list-style: none; display: grid; gap: 12px; }
+  .links a {
+    display: block;
+    text-decoration: none;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    border-radius: 12px;
+    padding: 16px 20px;
+    transition: border-color .15s, background .15s;
+  }
+  .links a:hover { border-color: var(--green-600); background: #fff; }
+  .links strong { display: block; color: var(--green-900); font-size: 1.05rem; }
+  .links span { color: var(--muted); font-size: 0.95rem; }
   footer {
     text-align: center;
     color: var(--muted);
@@ -141,6 +155,24 @@
         </div>
       </li>
     </ol>
+  </section>
+
+  <section class="card links">
+    <h2>바로가기</h2>
+    <ul>
+      <li>
+        <a href="시험자별_시험기록.html">
+          <strong>시험자별 시험기록</strong>
+          <span>시험자별 시험 건수와 결과(교육용 가상 데이터)</span>
+        </a>
+      </li>
+      <li>
+        <a href="https://nbo-guard-pbl.pbl-bobos.workers.dev/" target="_blank" rel="noopener">
+          <strong>ISO 인증 문서 AI 활용·자동화 교안 ↗</strong>
+          <span>㈜엔비오가드 AI+PBL 16시간 실습 교안 (비밀번호 필요)</span>
+        </a>
+      </li>
+    </ul>
   </section>
 </main>
 
