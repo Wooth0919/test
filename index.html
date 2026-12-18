@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>품질관리팀 | 엔비오가드</title>
+<style>
+  :root {
+    --green-900: #14532d;
+    --green-700: #15803d;
+    --green-600: #16a34a;
+    --green-100: #dcfce7;
+    --green-50:  #f0fdf4;
+    --text: #1f2937;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: "Pretendard", "Malgun Gothic", "맑은 고딕", "Apple SD Gothic Neo", sans-serif;
+    color: var(--text);
+    background: var(--green-50);
+    line-height: 1.7;
+  }
+  header {
+    background: linear-gradient(135deg, var(--green-900), var(--green-600));
+    color: #fff;
+    padding: 64px 24px 72px;
+    text-align: center;
+  }
+  header .company {
+    display: inline-block;
+    font-size: 0.95rem;
+    letter-spacing: 0.08em;
+    background: rgba(255, 255, 255, 0.15);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 999px;
+    padding: 4px 16px;
+    margin-bottom: 16px;
+  }
+  header h1 {
+    font-size: clamp(2rem, 5vw, 2.8rem);
+    font-weight: 800;
+  }
+  header p {
+    margin-top: 12px;
+    opacity: 0.9;
+  }
+  main {
+    max-width: 960px;
+    margin: -40px auto 0;
+    padding: 0 20px 64px;
+  }
+  .card {
+    background: #fff;
+    border-radius: 16px;
+    box-shadow: 0 8px 24px rgba(20, 83, 45, 0.08);
+    padding: 36px 32px;
+  }
+  .card h2 {
+    font-size: 1.4rem;
+    color: var(--green-900);
+    margin-bottom: 24px;
+    padding-left: 12px;
+    border-left: 5px solid var(--green-600);
+  }
+  ol.tasks {
+    list-style: none;
+    display: grid;
+    gap: 16px;
+  }
+  ol.tasks li {
+    display: flex;
+    gap: 18px;
+    align-items: flex-start;
+    background: var(--green-50);
+    border: 1px solid var(--green-100);
+    border-radius: 12px;
+    padding: 20px;
+  }
+  .num {
+    flex: 0 0 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--green-700);
+    color: #fff;
+    font-weight: 700;
+    font-size: 1.1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  ol.tasks h3 {
+    font-size: 1.15rem;
+    color: var(--green-900);
+    margin-bottom: 4px;
+  }
+  ol.tasks p {
+    color: var(--muted);
+    font-size: 0.98rem;
+  }
+  footer {
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.9rem;
+    padding: 24px;
+    border-top: 1px solid var(--green-100);
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <span class="company">엔비오가드</span>
+  <h1>품질관리팀</h1>
+  <p>믿을 수 있는 품질을 위해 시험부터 문서까지 꼼꼼히 관리합니다.</p>
+</header>
+
+<main>
+  <section class="card">
+    <h2>주요 업무</h2>
+    <ol class="tasks">
+      <li>
+        <span class="num">1</span>
+        <div>
+          <h3>시험성적서 발행</h3>
+          <p>제품 시험 결과를 확인하고 고객과 거래처에 제출할 시험성적서를 발행합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">2</span>
+        <div>
+          <h3>원재료 입출고·재고 관리</h3>
+          <p>원재료가 들어오고 나가는 내역을 기록하고, 재고 현황을 정확하게 관리합니다.</p>
+        </div>
+      </li>
+      <li>
+        <span class="num">3</span>
+        <div>
+          <h3>ISO 9001 문서·기록 관리</h3>
+          <p>품질경영시스템(ISO 9001)에 필요한 절차서와 기록을 작성·개정하고 보관합니다.</p>
+        </div>
+      </li>
+    </ol>
+  </section>
+</main>
+
+<footer>
+  © 엔비오가드 품질관리팀
+</footer>
+
+</body>
+</html>

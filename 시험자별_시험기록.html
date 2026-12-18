@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>시험자별 시험기록 | 품질관리팀</title>
+<style>
+  :root { --g9:#14532d; --g7:#15803d; --g6:#16a34a; --g1:#dcfce7; --g0:#f0fdf4;
+          --text:#1f2937; --muted:#4b5563; --red:#b91c1c; --red1:#fee2e2; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:"Pretendard","Malgun Gothic","맑은 고딕","Apple SD Gothic Neo",sans-serif;
+         color:var(--text); line-height:1.6; min-height:100vh;
+         background:linear-gradient(180deg,#1556c8 0%,#2f7de0 35%,#6fb3f0 70%,#b9dcf7 100%) fixed; }
+  /* 구름 */
+  body::before { content:""; position:fixed; inset:0; z-index:-2; pointer-events:none;
+    background:
+      radial-gradient(ellipse 130px 45px at 12% 10%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 85px 34px at 7% 11.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 95px 36px at 17% 11.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 70px 38px at 13.5% 7.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 169px 58px at 58% 8%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 110px 44px at 53% 9.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 123px 46px at 63% 9.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 91px 49px at 59.5% 5.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 130px 45px at 88% 17%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 85px 34px at 83% 18.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 95px 36px at 93% 18.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 70px 38px at 89.5% 14.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 117px 40px at 33% 30%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 76px 30px at 28% 31.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 85px 32px at 38% 31.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 63px 34px at 34.5% 27.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 104px 36px at 72% 38%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 68px 27px at 67% 39.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 76px 28px at 77% 39.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 56px 30px at 73.5% 35.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 91px 31px at 6% 44%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 59px 23px at 1% 45.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 66px 25px at 11% 45.2%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%),
+      radial-gradient(ellipse 49px 26px at 7.5% 41.5%, rgba(255,255,255,.95), rgba(255,255,255,0) 72%); }
+  /* 초록 언덕 */
+  body::after { content:""; position:fixed; left:0; right:0; bottom:0; height:52vh; z-index:-1; pointer-events:none;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 400' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%2384cc3a'/%3E%3Cstop offset='.5' stop-color='%234d9a1f'/%3E%3Cstop offset='1' stop-color='%232f6b12'/%3E%3C/linearGradient%3E%3ClinearGradient id='b' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%236fb52c'/%3E%3Cstop offset='1' stop-color='%23356f14'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 170 C220 60 430 40 620 110 C780 165 900 150 1000 130 L1000 400 L0 400Z' fill='url(%23a)'/%3E%3Cpath d='M0 300 C250 250 600 240 1000 280 L1000 400 L0 400Z' fill='url(%23b)' opacity='.85'/%3E%3C/svg%3E") bottom/100% 100% no-repeat; }
+  header { color:#fff; padding:52px 24px 76px; text-align:center; text-shadow:0 2px 8px rgba(0,40,110,.45); }
+  header .tag { display:inline-block; font-size:.9rem; background:rgba(20,83,45,.55); text-shadow:none;
+                border:1px solid rgba(255,255,255,.6); border-radius:999px; padding:3px 14px; margin-bottom:12px; }
+  header h1 { font-size:clamp(1.7rem,4.5vw,2.4rem); font-weight:800; }
+  header p { opacity:.9; margin-top:8px; }
+  header { position:relative; }
+  main, footer { position:relative; z-index:1; }
+  .pup { position:absolute; width:120px; animation:bob 3s ease-in-out infinite; filter:drop-shadow(0 4px 6px rgba(0,40,110,.25)); }
+  .pup svg { width:100%; height:auto; display:block; }
+  .pup.fixed { position:fixed; z-index:0; }
+  .pup.sleep { width:170px; left:12px; bottom:18px; animation:breathe 4s ease-in-out infinite; }
+  .yard { position:fixed; inset:0; z-index:0; pointer-events:none; overflow:hidden; }
+  .walker { position:absolute; left:0; top:0; width:var(--w); will-change:transform;
+             filter:drop-shadow(0 4px 6px rgba(0,40,110,.25)); }
+  .walker .body { transform-origin:50% 60%; }
+  .walker, .pup.sleep { pointer-events:auto; cursor:pointer; }
+  main { pointer-events:none; }  main > * { pointer-events:auto; }
+  .bubble { position:absolute; left:50%; bottom:100%; transform:translateX(-50%); white-space:nowrap;
+            background:#fff; color:var(--g9); font-weight:800; font-size:.95rem; border:2px solid #222;
+            border-radius:14px; padding:4px 12px; margin-bottom:4px; pointer-events:none;
+            animation:pop 1.8s ease forwards; }
+  .bubble::after { content:""; position:absolute; left:50%; top:100%; transform:translateX(-50%);
+                   border:7px solid transparent; border-top-color:#222; }
+  @keyframes pop { 0% { opacity:0; scale:.4; } 12% { opacity:1; scale:1.1; } 20% { scale:1; }
+                    80% { opacity:1; } 100% { opacity:0; translate:0 -10px; } }
+  .heart { position:fixed; z-index:5; pointer-events:none; font-size:22px; animation:rise 1.2s ease-out forwards; }
+  @keyframes rise { to { opacity:0; translate:var(--dx) -90px; scale:1.4; } }
+  .pup.sleep.wiggle { animation:wiggle .5s ease 2; }
+  @keyframes wiggle { 0%,100% { rotate:0deg; } 25% { rotate:-6deg; } 75% { rotate:6deg; } }
+  .walker svg { width:100%; height:auto; display:block; }
+  @keyframes bob { 0%,100% { translate:0 0; } 50% { translate:0 -8px; } }
+  @keyframes breathe { 0%,100% { scale:1; } 50% { scale:1.03 .97; } }
+  @media (max-width:760px) { .walker { width:calc(var(--w) * .65); } .pup.sleep { width:110px; } }
+  @media (prefers-reduced-motion:reduce) { .pup { animation:none; } }
+  main { max-width:1100px; margin:-48px auto 0; padding:0 20px 56px; display:grid; gap:24px; }
+  .card { background:#fff; border-radius:16px; box-shadow:0 10px 30px rgba(0,40,110,.18); padding:28px; }
+  .summary { display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:14px; }
+  .stat { background:var(--g0); border:1px solid var(--g1); border-radius:12px; padding:16px; }
+  .stat .label { color:var(--muted); font-size:.9rem; }
+  .stat .val { font-size:1.6rem; font-weight:800; color:var(--g9); }
+  .stat .val.small { font-size:.95rem; padding-top:10px; white-space:nowrap; }
+  .stat.warn .val { color:var(--red); }
+  .tcards { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-top:20px; }
+  .tcard { border:2px solid var(--g1); border-radius:14px; padding:20px; }
+  .tname { font-weight:700; color:var(--g7); }
+  .big { font-size:2.4rem; font-weight:800; color:var(--g9); line-height:1.2; }
+  .big small { font-size:1rem; margin-left:4px; color:var(--muted); }
+  .plist { list-style:none; margin:10px 0; }
+  .plist li { display:flex; justify-content:space-between; border-bottom:1px dashed var(--g1); padding:4px 0; font-size:.95rem; }
+  .badline { font-weight:700; font-size:.92rem; border-radius:8px; padding:6px 10px; text-align:center; }
+  .badline.ok { background:var(--g1); color:var(--g9); }
+  .badline.warn { background:var(--red1); color:var(--red); }
+  h2 { font-size:1.25rem; color:var(--g9); padding-left:12px; border-left:5px solid var(--g6); margin-bottom:18px; }
+  h2 .count { font-size:.9rem; color:var(--muted); font-weight:500; margin-left:6px; }
+  .filter { display:flex; gap:8px; flex-wrap:wrap; }
+  .filter button { font:inherit; border:1px solid var(--g6); background:#fff; color:var(--g7);
+                   border-radius:999px; padding:6px 18px; cursor:pointer; }
+  .filter button.on { background:var(--g7); color:#fff; }
+  .scroll { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:.92rem; white-space:nowrap; }
+  th { background:var(--g7); color:#fff; font-weight:600; padding:10px; text-align:left; }
+  td { padding:9px 10px; border-bottom:1px solid var(--g1); }
+  tbody tr:nth-child(even) { background:var(--g0); }
+  tr.bad, tbody tr.bad:nth-child(even) { background:var(--red1); }
+  td.num { text-align:right; font-variant-numeric:tabular-nums; }
+  .unit { color:var(--muted); font-size:.8rem; }
+  .chip { background:var(--g1); color:var(--g9); border-radius:6px; padding:1px 8px; font-weight:600; font-size:.85rem; }
+  .pass { color:var(--g7); font-weight:700; }
+  .fail { color:var(--red); font-weight:700; }
+  .legend { list-style:none; display:flex; flex-wrap:wrap; gap:8px 24px; margin-top:14px; color:var(--muted); font-size:.9rem; }
+  .notice { color:#fff; font-size:.85rem; background:rgba(20,83,45,.6); border-radius:10px; padding:10px 14px; }
+  footer { text-align:center; color:#fff; font-size:.85rem; padding:20px; background:rgba(20,83,45,.7); }
+</style>
+</head>
+<body>
+<header>
+  <span class="tag">엔비오가드 · 품질관리팀</span>
+  <h1>시험자별 시험기록</h1>
+  <p>시험기간 2026-11-02 ~ 2026-12-03 · 교육용 가상 데이터</p>
+</header>
+<div class="pup fixed sleep" aria-hidden="true"><svg viewBox="0 0 190 100" xmlns="http://www.w3.org/2000/svg"><g stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M160 70 Q182 60 178 44" fill="none"/><ellipse cx="110" cy="72" rx="60" ry="22"/><path d="M78 92 Q74 96 70 92 M150 92 Q146 96 142 92" fill="none"/><path d="M26 40 Q8 42 10 66 Q14 78 26 70Z"/><path d="M20 58 Q20 26 52 26 Q84 26 84 58 Q84 90 52 90 Q20 90 20 58Z"/><path d="M74 34 Q92 36 92 60 Q88 72 78 64Z"/><path d="M36 58 Q41 62 46 58 M58 58 Q63 62 68 58" fill="none"/><ellipse cx="52" cy="70" rx="3.5" ry="2.6" fill="#222" stroke="none"/><circle cx="32" cy="70" r="5" fill="#ffc9d3" stroke="none"/><circle cx="72" cy="70" r="5" fill="#ffc9d3" stroke="none"/><path d="M80 50 Q110 60 140 52" stroke="#15803d" stroke-width="5" fill="none" opacity="0"/><text x="92" y="30" font-size="16" fill="#1556c8" stroke="none" font-weight="700">z</text><text x="106" y="18" font-size="12" fill="#1556c8" stroke="none" font-weight="700">z</text></g></svg></div>
+<div class="yard" aria-hidden="true">
+  <div class="walker" style="--w:120px"><div class="body"><svg viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M98 135 Q120 128 117 110" fill="none"/><path d="M42 92 Q36 150 50 152 L90 152 Q104 150 98 92 Z"/><path d="M36 32 Q14 34 16 62 Q20 76 32 66 Q34 48 40 40Z"/><path d="M104 32 Q126 34 124 62 Q120 76 108 66 Q106 48 100 40Z"/><path d="M30 55 Q30 18 70 18 Q110 18 110 55 Q110 98 70 98 Q30 98 30 55Z"/><circle cx="56" cy="56" r="4.5" fill="#222" stroke="none"/><circle cx="84" cy="56" r="4.5" fill="#222" stroke="none"/><ellipse cx="70" cy="70" rx="4" ry="3" fill="#222" stroke="none"/><path d="M64 78 Q70 83 76 78" fill="none"/><circle cx="48" cy="71" r="6" fill="#ffc9d3" stroke="none"/><circle cx="92" cy="71" r="6" fill="#ffc9d3" stroke="none"/><path d="M44 95 Q70 106 96 95" stroke="#15803d" stroke-width="6" fill="none"/><g transform="rotate(-10 34 122)"><rect x="6" y="96" width="50" height="56" rx="3"/><text x="31" y="117" font-size="12" font-weight="700" text-anchor="middle" fill="#15803d" stroke="none" font-family="Malgun Gothic,sans-serif">성적서</text><path d="M14 128 H48 M14 137 H40" stroke-width="2" fill="none"/><text x="42" y="148" font-size="11" fill="#b91c1c" stroke="none" font-weight="700">✔</text></g><circle cx="54" cy="126" r="7"/></g></svg></div></div>
+  <div class="walker" style="--w:110px"><div class="body"><svg viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M46 104 Q22 94 16 70" fill="none"/><path d="M94 104 Q118 94 124 70" fill="none"/><circle cx="15" cy="66" r="7"/><circle cx="125" cy="66" r="7"/><path d="M98 135 Q120 128 117 110" fill="none"/><path d="M42 92 Q36 150 50 152 L90 152 Q104 150 98 92 Z"/><path d="M36 32 Q14 34 16 62 Q20 76 32 66 Q34 48 40 40Z"/><path d="M104 32 Q126 34 124 62 Q120 76 108 66 Q106 48 100 40Z"/><path d="M30 55 Q30 18 70 18 Q110 18 110 55 Q110 98 70 98 Q30 98 30 55Z"/><circle cx="56" cy="56" r="4.5" fill="#222" stroke="none"/><circle cx="84" cy="56" r="4.5" fill="#222" stroke="none"/><ellipse cx="70" cy="70" rx="4" ry="3" fill="#222" stroke="none"/><path d="M64 78 Q70 83 76 78" fill="none"/><circle cx="48" cy="71" r="6" fill="#ffc9d3" stroke="none"/><circle cx="92" cy="71" r="6" fill="#ffc9d3" stroke="none"/><path d="M44 95 Q70 106 96 95" stroke="#15803d" stroke-width="6" fill="none"/></g></svg></div></div>
+  <div class="walker" style="--w:95px"><div class="body"><svg viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M98 135 Q120 128 117 110" fill="none"/><path d="M42 92 Q36 150 50 152 L90 152 Q104 150 98 92 Z"/><path d="M36 32 Q14 34 16 62 Q20 76 32 66 Q34 48 40 40Z"/><path d="M104 32 Q126 34 124 62 Q120 76 108 66 Q106 48 100 40Z"/><path d="M30 55 Q30 18 70 18 Q110 18 110 55 Q110 98 70 98 Q30 98 30 55Z"/><circle cx="56" cy="56" r="4.5" fill="#222" stroke="none"/><circle cx="84" cy="56" r="4.5" fill="#222" stroke="none"/><ellipse cx="70" cy="70" rx="4" ry="3" fill="#222" stroke="none"/><path d="M64 78 Q70 83 76 78" fill="none"/><circle cx="48" cy="71" r="6" fill="#ffc9d3" stroke="none"/><circle cx="92" cy="71" r="6" fill="#ffc9d3" stroke="none"/><path d="M44 95 Q70 106 96 95" stroke="#15803d" stroke-width="6" fill="none"/><g transform="rotate(-10 34 122)"><rect x="6" y="96" width="50" height="56" rx="3"/><text x="31" y="117" font-size="12" font-weight="700" text-anchor="middle" fill="#15803d" stroke="none" font-family="Malgun Gothic,sans-serif">성적서</text><path d="M14 128 H48 M14 137 H40" stroke-width="2" fill="none"/><text x="42" y="148" font-size="11" fill="#b91c1c" stroke="none" font-weight="700">✔</text></g><circle cx="54" cy="126" r="7"/></g></svg></div></div>
+  <div class="walker" style="--w:100px"><div class="body"><svg viewBox="0 0 140 160" xmlns="http://www.w3.org/2000/svg"><g stroke="#222" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="#fff"><path d="M46 104 Q22 94 16 70" fill="none"/><path d="M94 104 Q118 94 124 70" fill="none"/><circle cx="15" cy="66" r="7"/><circle cx="125" cy="66" r="7"/><path d="M98 135 Q120 128 117 110" fill="none"/><path d="M42 92 Q36 150 50 152 L90 152 Q104 150 98 92 Z"/><path d="M36 32 Q14 34 16 62 Q20 76 32 66 Q34 48 40 40Z"/><path d="M104 32 Q126 34 124 62 Q120 76 108 66 Q106 48 100 40Z"/><path d="M30 55 Q30 18 70 18 Q110 18 110 55 Q110 98 70 98 Q30 98 30 55Z"/><circle cx="56" cy="56" r="4.5" fill="#222" stroke="none"/><circle cx="84" cy="56" r="4.5" fill="#222" stroke="none"/><ellipse cx="70" cy="70" rx="4" ry="3" fill="#222" stroke="none"/><path d="M64 78 Q70 83 76 78" fill="none"/><circle cx="48" cy="71" r="6" fill="#ffc9d3" stroke="none"/><circle cx="92" cy="71" r="6" fill="#ffc9d3" stroke="none"/><path d="M44 95 Q70 106 96 95" stroke="#15803d" stroke-width="6" fill="none"/></g></svg></div></div>
+</div>
+<main>
+  <section class="card">
+    <h2>한눈에 보기</h2>
+    <div class="summary">
+      <div class="stat"><div class="label">전체 시험</div><div class="val">24건</div></div>
+      <div class="stat"><div class="label">시험자</div><div class="val">2명</div></div>
+      <div class="stat warn"><div class="label">기준 벗어남</div><div class="val">2건</div></div>
+      <div class="stat"><div class="label">시험기간</div><div class="val small">2026-11-02 ~ 2026-12-03</div></div>
+    </div>
+    <div class="tcards">
+    <div class="tcard" data-t="실험담당A">
+      <div class="tname">실험담당A</div>
+      <div class="big">12<small>건</small></div>
+      <ul class="plist"><li><span>NB-S100</span><b>4건</b></li><li><span>NB-A200</span><b>4건</b></li><li><span>NB-W300</span><b>4건</b></li></ul>
+      <div class="badline warn">기준 벗어남 2건</div>
+    </div>
+    <div class="tcard" data-t="실험담당B">
+      <div class="tname">실험담당B</div>
+      <div class="big">12<small>건</small></div>
+      <ul class="plist"><li><span>NB-S100</span><b>4건</b></li><li><span>NB-A200</span><b>4건</b></li><li><span>NB-W300</span><b>4건</b></li></ul>
+      <div class="badline ok">기준 벗어남 0건</div>
+    </div></div>
+    <ul class="legend"><li><span class="chip">NB-S100</span> 토양개량용 미생물제(분말)</li><li><span class="chip">NB-A200</span> 축산 악취저감 미생물제(액상)</li><li><span class="chip">NB-W300</span> 수처리용 미생물제(액상)</li></ul>
+  </section>
+  <section class="card">
+    <h2>시험자 선택</h2>
+    <div class="filter"><button class="on" data-f="all">전체</button><button data-f="실험담당A">실험담당A</button><button data-f="실험담당B">실험담당B</button></div>
+  </section>
+  
+  <section class="card tsec" data-t="실험담당A">
+    <h2>실험담당A <span class="count">12건</span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>시험번호</th><th>시험일</th><th>제품코드</th><th>로트번호</th><th>총균수</th>
+      <th>대장균</th><th>수분(%)</th><th>pH</th><th>판정</th><th>비고</th></tr></thead>
+      <tbody><tr class="">
+          <td>T-2611-02</td><td>11-03</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261028-01</td>
+          <td class="num">1.34×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-04</td><td>11-05</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261031-01</td>
+          <td class="num">1.29×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">5.9</td><td class="num">6.8</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-06</td><td>11-09</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261103-01</td>
+          <td class="num">1.55×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="bad">
+          <td>T-2611-08</td><td>11-11</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261108-01</td>
+          <td class="num">1.74×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>검출</td><td class="num">해당 없음</td><td class="num">6.5</td>
+          <td><span class="fail">대장균 검출</span></td>
+          <td>재시험 예정</td></tr><tr class="">
+          <td>T-2611-10</td><td>11-13</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261110-01</td>
+          <td class="num">1.36×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">7.7</td><td class="num">6.5</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-12</td><td>11-17</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261115-01</td>
+          <td class="num">1.21×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.8</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-14</td><td>11-19</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261114-01</td>
+          <td class="num">1.89×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.6</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="bad">
+          <td>T-2611-16</td><td>11-23</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261117-01</td>
+          <td class="num">1.77×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">10.8</td><td class="num">6.7</td>
+          <td><span class="fail">수분 초과</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-18</td><td>11-25</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261123-01</td>
+          <td class="num">1.10×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.5</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-20</td><td>11-27</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261125-01</td>
+          <td class="num">2.72×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-22</td><td>12-01</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261126-01</td>
+          <td class="num">2.34×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">7.3</td><td class="num">7.2</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-24</td><td>12-03</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261201-01</td>
+          <td class="num">1.32×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.6</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr></tbody>
+    </table></div>
+  </section>
+  <section class="card tsec" data-t="실험담당B">
+    <h2>실험담당B <span class="count">12건</span></h2>
+    <div class="scroll"><table>
+      <thead><tr><th>시험번호</th><th>시험일</th><th>제품코드</th><th>로트번호</th><th>총균수</th>
+      <th>대장균</th><th>수분(%)</th><th>pH</th><th>판정</th><th>비고</th></tr></thead>
+      <tbody><tr class="">
+          <td>T-2611-01</td><td>11-02</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261029-01</td>
+          <td class="num">3.09×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">7</td><td class="num">6.4</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-03</td><td>11-04</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261029-01</td>
+          <td class="num">7.95×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.4</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-05</td><td>11-06</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261031-01</td>
+          <td class="num">1.40×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.5</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-07</td><td>11-10</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261105-01</td>
+          <td class="num">1.25×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">6.4</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-09</td><td>11-12</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261110-01</td>
+          <td class="num">1.16×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-11</td><td>11-16</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261114-01</td>
+          <td class="num">2.27×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.4</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-13</td><td>11-18</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261112-01</td>
+          <td class="num">2.03×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">6.7</td><td class="num">6.9</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-15</td><td>11-20</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261117-01</td>
+          <td class="num">1.29×10<sup>9</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.6</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-17</td><td>11-24</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261119-01</td>
+          <td class="num">1.74×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">7.4</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-19</td><td>11-26</td>
+          <td><span class="chip">NB-S100</span></td><td>S100-261122-01</td>
+          <td class="num">1.46×10<sup>9</sup> <span class="unit">CFU/g</span></td>
+          <td>불검출</td><td class="num">7.4</td><td class="num">6.3</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-21</td><td>11-30</td>
+          <td><span class="chip">NB-W300</span></td><td>W300-261126-01</td>
+          <td class="num">9.24×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">6.7</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr><tr class="">
+          <td>T-2611-23</td><td>12-02</td>
+          <td><span class="chip">NB-A200</span></td><td>A200-261128-01</td>
+          <td class="num">2.12×10<sup>8</sup> <span class="unit">CFU/mL</span></td>
+          <td>불검출</td><td class="num">해당 없음</td><td class="num">7.0</td>
+          <td><span class="pass">적합</span></td>
+          <td></td></tr></tbody>
+    </table></div>
+  </section>
+  <p class="notice">※ 판정은 엑셀의 [판정기준] 시트(가상 기준)와 비교해 계산했습니다. 빨간 줄은 기준을 벗어난 시험입니다. 원본: 시험기록_가상.xlsx</p>
+</main>
+<footer>© 엔비오가드 품질관리팀 · 교육용 가상 데이터로, 실제 제품·수치와 관계없습니다.</footer>
+<script>
+  document.querySelectorAll('.filter button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('.filter button').forEach(x => x.classList.toggle('on', x === b));
+    const f = b.dataset.f;
+    document.querySelectorAll('.tsec').forEach(s => s.style.display = (f === 'all' || s.dataset.t === f) ? '' : 'none');
+  }));
+
+  (() => {
+    const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const JUMP = .7;
+    const W = () => innerWidth, H = () => innerHeight;
+    const pups = [...document.querySelectorAll('.walker')].map((el, i) => {
+      const s = { el, body: el.querySelector('.body'), x: 0, y: 0, tx: 0, ty: 0,
+                   speed: 45 + Math.random() * 35, rest: Math.random() * 1.5, face: 1, phase: Math.random() * 6 };
+      const w = el.offsetWidth, h = el.offsetHeight;
+      s.x = Math.random() * (W() - w); s.y = H() * .1 + Math.random() * (H() * .85 - h);
+      pick(s); return s;
+    });
+    function pick(s) {
+      const w = s.el.offsetWidth, h = s.el.offsetHeight;
+      const near = Math.random() < .6;   // 가까운 곳으로 가거나, 멀리 가거나
+      s.tx = near ? s.x + (Math.random() - .5) * 500 : Math.random() * (W() - w);
+      s.ty = near ? s.y + (Math.random() - .5) * 300 : H() * .08 + Math.random() * (H() * .88 - h);
+      s.tx = Math.max(0, Math.min(W() - w, s.tx));
+      s.ty = Math.max(0, Math.min(H() - h, s.ty));
+    }
+    function draw(s, moving, t) {
+      let hop = moving ? Math.abs(Math.sin(t * 9 + s.phase)) * -7 : 0;
+      let tilt = moving ? Math.sin(t * 9 + s.phase) * 5 : 0;
+      if (s.jump > 0) { const q = 1 - s.jump / JUMP; hop = -70 * 4 * q * (1 - q); tilt = q * 360 * s.spinDir; }
+      s.el.style.transform = `translate(${s.x}px, ${s.y + hop}px)`;
+      s.body.style.transform = `scaleX(${s.face}) rotate(${tilt}deg)`;
+    }
+    const SAYS = ['멍!', '왈왈!', '적합!', '시험 완료!', '성적서 나왔어요', '간식 주세요', '꼬리 흔드는 중', '반가워요!', '♥'];
+    const SLEEP = ['zzz…', '5분만 더…', '쿨쿨', '꿈에서 시험 중…'];
+    function say(host, list) {
+      host.querySelector('.bubble')?.remove();
+      const b = document.createElement('div'); b.className = 'bubble';
+      b.textContent = list[Math.floor(Math.random() * list.length)];
+      host.appendChild(b); setTimeout(() => b.remove(), 1800);
+    }
+    function hearts(x, y) {
+      for (let i = 0; i < 5; i++) {
+        const h = document.createElement('div'); h.className = 'heart';
+        h.textContent = ['♥', '💚', '♥', '🐾', '💛'][i];
+        h.style.left = (x - 11) + 'px'; h.style.top = (y - 11) + 'px';
+        h.style.color = '#ef4f75'; h.style.setProperty('--dx', ((Math.random() - .5) * 90) + 'px');
+        h.style.animationDelay = (i * 60) + 'ms';
+        document.body.appendChild(h); setTimeout(() => h.remove(), 1500);
+      }
+    }
+    pups.forEach(s => s.el.addEventListener('click', e => {
+      s.jump = JUMP; s.spinDir = Math.random() < .5 ? -1 : 1;
+      s.rest = JUMP + 1.2;            // 잠깐 멈춰서 반응
+      say(s.el, SAYS); hearts(e.clientX, e.clientY);
+      if (reduce) draw(s, false, 0);
+    }));
+    const sleeper = document.querySelector('.pup.sleep');
+    if (sleeper) {
+      sleeper.style.position = 'fixed';
+      sleeper.addEventListener('click', e => {
+        sleeper.classList.remove('wiggle'); void sleeper.offsetWidth; sleeper.classList.add('wiggle');
+        say(sleeper, SLEEP); hearts(e.clientX, e.clientY);
+      });
+    }
+    if (reduce) { pups.forEach(s => draw(s, false, 0)); return; }
+    let last = performance.now();
+    function tick(now) {
+      const dt = Math.min(.05, (now - last) / 1000); last = now; const t = now / 1000;
+      for (const s of pups) {
+        if (s.jump > 0) s.jump = Math.max(0, s.jump - dt);
+        if (s.rest > 0) { s.rest -= dt; draw(s, false, t); continue; }
+        const dx = s.tx - s.x, dy = s.ty - s.y, d = Math.hypot(dx, dy);
+        if (d < 2) { s.rest = .8 + Math.random() * 2.5; pick(s); draw(s, false, t); continue; }
+        const step = Math.min(d, s.speed * dt);
+        s.x += dx / d * step; s.y += dy / d * step;
+        if (Math.abs(dx) > 1) s.face = dx < 0 ? -1 : 1;
+        draw(s, true, t);
+      }
+      requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
